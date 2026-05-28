@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: eureka-client-1
+
+eureka:
+  instance:
+    prefer-ip-address: true # Sirve para que no use el nombre de la maquina, sino su ip, ya que en local fallaba por el nombre del equipo
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Url del servidor de eureka
