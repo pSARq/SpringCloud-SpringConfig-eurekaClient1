@@ -8,6 +8,10 @@ spring:
 eureka:
   instance:
     prefer-ip-address: true # Sirve para que no use el nombre de la maquina, sino su ip, ya que en local fallaba por el nombre del equipo
+    lease-renewal-interval-in-seconds: 30 # cada cuánto manda el heartbeat al servidor para decirle "sigo vivo". Default: 30 s.
+    lease-expiration-duration-in-seconds: 90 # cada cuánto el servidor de eureka considera que un servicio ha fallado si no recibe heartbeat. Default: 90 s.
   client:
+    registry-fetch-interval-seconds: 30 # cada cuánto refresca su copia local del directorio de servicios. Default: 30 s.
     service-url:
-      defaultZone: http://localhost:8761/eureka/ # Url del servidor de eureka
+#      defaultZone: http://localhost:8761/eureka/ # Url del servidor de eureka al consultar un unico servidor
+      defaultZone: http://localhost:8761/eureka/,http://localhost:8762/eureka/,http://localhost:8763/eureka/ # Url del servidor de eureka al consultar multiples servidores
